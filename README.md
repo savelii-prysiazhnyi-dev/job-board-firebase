@@ -1,22 +1,32 @@
-# LinearJobs — Firebase Job Board
+# Job Board
 
-A modern full-stack developer job board built with **Vite 8**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Zustand 5**, and **Firebase 13** (Authentication + Cloud Firestore), styled with a Linear-inspired dark workspace UI.
+A full-stack job board application built with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS v4**, **Zustand 5**, and **Firebase 13** (Authentication & Cloud Firestore).
 
 ## Features
 
-- **Firebase Authentication:** Email/password registration and login with persistent `onAuthStateChanged` sessions and role-based access (`user` / `admin`).
-- **Job Discovery & Filtering:** Filter approved roles by search term, industry, location, and experience level using dynamic Firestore `where()` queries.
-- **Full Candidate & Recruiter Workflows:**
-  - Create, edit, and delete job postings (`deleteDoc`), review applicants in a modal, and accept/reject candidates.
-  - One-click job applications with deterministic duplicate prevention (`{jobId}_{userId}`).
-  - Candidate profile editor with bio, portfolio link, and skill tags.
-- **Real-Time Notification Subcollections:** Live `onSnapshot` subscriptions on `users/{uid}/notifications` with unread badge counters and atomic batch read updates (`writeBatch`).
-- **Admin Moderation:** Approve/reject/delete job postings and approve/suspend/promote users.
-- **Vercel Ready:** Includes `vercel.json` with SPA rewrites, `pnpm` build pipeline, and security headers.
+- **Authentication & Roles:** Email/password sign-up and login via Firebase Authentication with `user` and `admin` roles.
+- **Job Discovery & Filters:** Browse approved job openings and filter by keyword, industry, location, and experience level.
+- **Candidate Workflows:** View job details, submit one-click applications (with duplicate protection), track application status, and edit your profile & skills.
+- **Recruiter Workflows:** Create, edit, and delete job postings, review applicants in a modal, and accept or reject candidates.
+- **Real-Time Notifications:** Live unread badge count and notifications feed powered by Firestore `users/{uid}/notifications` subcollections.
+- **Admin Moderation:** Approve, reject, or delete job listings and manage member accounts and roles.
 
-## Environment Variables
+## Prerequisites
 
-Copy the example template and fill in your Firebase Web App credentials:
+- **Node.js** 20+ and **pnpm**
+- A **Firebase** project with **Authentication (Email/Password)** and **Cloud Firestore** enabled
+
+## Getting Started
+
+### 1. Install Dependencies
+
+```bash
+pnpm install --frozen-lockfile
+```
+
+### 2. Configure Environment Variables
+
+Copy the example file and fill in your Firebase Web App credentials (found in **Firebase Console → Project Settings → Your apps → Web**):
 
 ```bash
 cp .env.example .env
@@ -31,9 +41,9 @@ VITE_FIREBASE_MESSAGING_SENDER_ID="your-sender-id"
 VITE_FIREBASE_APP_ID="your-app-id"
 ```
 
-## Firestore Security Rules
+### 3. Configure Firestore Security Rules
 
-In **Firebase Console → Firestore Database → Rules**, publish:
+In **Firebase Console → Build → Firestore Database → Rules**, publish the following rules:
 
 ```text
 rules_version = '2';
@@ -76,19 +86,26 @@ service cloud.firestore {
 }
 ```
 
-### Promoting Your First Admin
-Register an account in the app, then open **Firestore Database → `users/{your-uid}`** in Firebase Console and change `role` from `"user"` to `"admin"`.
-
-## Local Development
+### 4. Run Locally
 
 ```bash
-pnpm install --frozen-lockfile
 pnpm dev
 ```
 
+Open `http://localhost:5173`. To grant admin access to an account, update its `role` field from `"user"` to `"admin"` in **Firestore Database → `users/{uid}`**.
+
+## Available Scripts
+
+| Command | Description |
+| :--- | :--- |
+| `pnpm dev` | Start Vite development server |
+| `pnpm build` | Type-check and build production bundle |
+| `pnpm preview` | Preview the production build locally |
+| `pnpm lint` | Run ESLint with zero warnings allowed |
+| `pnpm format:check` | Check Prettier formatting |
+
 ## Deployment (Vercel)
 
-1. Import this repository in Vercel.
+1. Import the repository into Vercel (`vercel.json` is preconfigured for Vite + `pnpm` + SPA rewrites).
 2. Add the six `VITE_FIREBASE_*` environment variables in Vercel Project Settings.
-3. Deploy — `vercel.json` handles `pnpm`, SPA rewrites, and security headers automatically.
-4. Add your `your-app.vercel.app` domain in **Firebase Console → Authentication → Settings → Authorized domains**.
+3. Deploy, then add your Vercel domain under **Firebase Console → Authentication → Settings → Authorized domains**.

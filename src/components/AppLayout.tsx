@@ -125,7 +125,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           <span className="flex h-6 w-6 items-center justify-center rounded-md border border-teal-500/30 bg-accent-dim text-accent">
             <Briefcase className="h-3.5 w-3.5" />
           </span>
-          <span>LinearJobs</span>
+          <span>Job Board</span>
         </button>
 
         <button

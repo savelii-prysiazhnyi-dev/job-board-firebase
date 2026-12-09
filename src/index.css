@@ -3,7 +3,7 @@
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Linear layered dark palette */
+  /* Layered dark workspace palette */
   --color-rail: #0d0e10;
   --color-sidebar: #111215;
   --color-canvas: #151619;

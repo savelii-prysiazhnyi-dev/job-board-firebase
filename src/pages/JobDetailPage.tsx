@@ -110,7 +110,7 @@ export default function JobDetailPage() {
         <span>Back</span>
       </button>
 
-      {/* Linear-style overview header */}
+      {/* Job overview header */}
       <div className="space-y-5 rounded-2xl border border-line bg-sidebar p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-3">

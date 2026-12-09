@@ -61,7 +61,7 @@ export default function NotificationsPage() {
         )}
       </div>
 
-      {/* Linear pill tabs */}
+      {/* Filter tabs */}
       <div className="inline-flex items-center gap-1 rounded-full border border-line bg-sidebar p-1">
         {(["unread", "read"] as const).map((t) => {
           const count = t === "unread" ? unread.length : read.length;

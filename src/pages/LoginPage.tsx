@@ -41,7 +41,7 @@ export default function LoginPage() {
           </div>
           <div>
             <h1 className="text-base font-semibold tracking-tight text-text-primary">
-              Sign in to LinearJobs
+              Sign in to Job Board
             </h1>
             <p className="text-xs text-text-secondary">Access your workspace and applications</p>
           </div>
