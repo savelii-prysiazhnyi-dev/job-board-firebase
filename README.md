@@ -2,6 +2,8 @@
 
 A full-stack job board application built with **React 19**, **TypeScript**, **Vite 8**, **Tailwind CSS v4**, **Zustand 5**, and **Firebase 13** (Authentication & Cloud Firestore).
 
+https://github.com/user-attachments/assets/ad29d9b1-5d21-4ea2-9f61-270928d0157d
+
 ## Features
 
 - **Authentication & Roles:** Email/password sign-up and login via Firebase Authentication with `user` and `admin` roles.
